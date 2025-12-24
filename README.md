@@ -6,17 +6,27 @@ A small, opinionated toolkit for managing **newtypes** (strongly-typed wrappers)
 
 ---
 
-## Motivation
+## What is a “newtype”?
 
-Using newtypes in Go is a well-known best practice:
+In this project, a **newtype** refers to a *strongly-typed wrapper* defined by declaring a distinct Go type over an existing primitive type.
 
 ```go
 type UserID string
 type OrderID string
-
 ```
 
-They prevent accidental mix-ups and make APIs clearer. However, in real-world projects, this quickly leads to repetition and fragmentation:
+Unlike a true type alias (`type Alias = string`), a newtype defines a **distinct type** at compile time.
+This prevents accidental mix-ups—such as passing an `OrderID` where a `UserID` is expected—while keeping the underlying representation efficient.
+
+In Go codebases, this pattern is widely used to improve **type safety**, **API clarity**, and **long-term correctness**.
+
+---
+
+## Motivation
+
+While newtypes are a well-established best practice in Go, they tend to become **painful to maintain at scale**.
+
+As projects grow, teams often encounter the same issues repeatedly:
 
 * JSON marshal / unmarshal logic duplicated per type
 * `sql.Scanner` / `driver.Valuer` implemented inconsistently
@@ -24,9 +34,10 @@ They prevent accidental mix-ups and make APIs clearer. However, in real-world pr
 * Zero-value handling differs by author
 * Test helpers grow ad hoc
 
-As a result, teams often **stop adding newtypes**, even though they improve correctness.
+Over time, these costs accumulate.
+As a result, teams often **stop introducing newtypes altogether**, even though they significantly improve correctness.
 
-`go-newtype` solves this by treating *newtypes as a system*, not as isolated one-off definitions.
+`go-newtype` addresses this by treating **newtypes as a system**, not as isolated, one-off definitions.
 
 ---
 
